@@ -27,6 +27,16 @@ philosophy: it listens, records, and warns — the only active response
   Lite city/ASN databases in `~/.config/wraith_wire/geo/` (monthly
   refresh; the resolver always picks the newest file)
 
+Optional dependencies, all fail-soft:
+
+| Need | Install | Without it |
+|---|---|---|
+| Voice ears (speech-to-text) | `pip install vosk` + Vosk small-model unpacked to `~/vosk-models/vosk-model-small-en-us-0.15` | Listener won't run; console unaffected |
+| Oracle brains (wolf triage) | A local LLM HTTP endpoint (edit the URL in wolf_triage.py) | Wolf stays quiet; sensors unaffected |
+| THE WALL | fail2ban + a `fail2ban-client` sudo grant | Wall pill shows ARMING |
+| IP bounce | pkexec policy for firewall-cmd | Bounce button prompts, still works if granted |
+| Geo enrichment | DB-IP Lite city/ASN mmdb in `~/.config/wraith_wire/geo/` (monthly refresh; resolver picks newest) | No location lines in feed |
+
 ## Install
 
 Put the seven `.py` files anywhere (e.g. `~/.local/bin/`) and run:
@@ -53,6 +63,8 @@ you configure.
 | wolf_triage.py | Wolf triage (needs a local LLM endpoint) |
 | wraith_dawn_report.py | Morning briefing generator |
 | wraith_organic.py | Organic ambient events |
+| oracle_common.py | Shared casebook library (imported by core + sidecars) |
+| ssh_sim.py | SSH handshake simulator (the Forge speaks a true sshd) |
 | wraith_repair.py | Doctor: verifies dependencies (piper, voices) |
 
 Wraith is deliberately conservative about its Oracle brain: if the
