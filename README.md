@@ -39,7 +39,7 @@ Optional dependencies, all fail-soft:
 
 ## Install
 
-Put the seven `.py` files anywhere (e.g. `~/.local/bin/`) and run:
+Put the nine `.py` files anywhere (e.g. `~/.local/bin/`) and run:
 
     python3 wraith_wire.py
 
